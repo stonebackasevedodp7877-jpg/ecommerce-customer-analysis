@@ -1,0 +1,6 @@
+# raw downloads are re-created by python/download_data.py (about 23 MB)
+data/raw/
+# SQLite file made by python/cross_check.py
+data/sales.db
+__pycache__/
+.DS_Store
