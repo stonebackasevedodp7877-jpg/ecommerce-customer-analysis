@@ -4,8 +4,6 @@ An online bike store wants to know **who its customers are, whether they come ba
 
 The data is Microsoft's public **AdventureWorks** sample, a **fictional** bike company (see [Data](#data)).
 
-![Monthly revenue and orders](charts/01_monthly_trend.png)
-
 ## Key findings
 
 | # | Finding | Number |
@@ -20,6 +18,8 @@ The data is Microsoft's public **AdventureWorks** sample, a **fictional** bike c
 | 8 | **At Risk**: 2,074 repeat customers with no order in 6 months hold **26.5% of revenue** | $7.75M, average spend $3,735 |
 | 9 | Revenue is concentrated | top 20% of customers = 65.3% of revenue; 28.6% of customers = 80% |
 | 10 | Two markets carry the store | United States 32.0%, Australia 30.9% of revenue |
+
+![Monthly revenue and orders](charts/01_monthly_trend.png)
 
 ### Recommendations
 
@@ -38,6 +38,36 @@ The data is Microsoft's public **AdventureWorks** sample, a **fictional** bike c
 ![Cohort retention](charts/03_cohort_retention.png)
 
 **How to read the cohort chart:** each row is the group of customers whose first order was in that month; each column is "N months later"; the color is the share of that group who ordered in that month. The diagonal band is a calendar effect: customers of every older cohort came back in the same months, right after accessories went on sale. Cohorts from May 2024 on return earlier but at low monthly rates (month 1: 2.8%, month 3: 3.7%, month 6: 3.7%).
+
+## Tools
+
+- **Python 3**: pandas (groupby, pivot tables, period math, cumulative sums), NumPy, matplotlib
+- **SQL (SQLite)**: CTEs, window functions, views, `CASE`, date math with `julianday`
+- No database server needed: SQLite comes with Python.
+
+## Repository layout
+
+```
+python/download_data.py   download the 7 raw tables from Microsoft's GitHub
+python/clean_data.py      11 quality checks, keep online orders, 36-month window -> data/clean/
+python/analysis.py        all analysis in pandas -> results/*.csv, key_numbers.json, analysis_summary.txt
+python/make_charts.py     6 charts -> charts/
+python/cross_check.py     load into SQLite, run sql/, compare with pandas -> results/cross_check.txt
+sql/01_schema.sql         tables with keys and CHECK constraints
+sql/02_customer_views.sql order numbering per customer, RFM scores and segments
+sql/03_key_numbers.sql    every headline number in SQL
+sql/04_monthly_trend.sql  month-by-month table in SQL
+data/clean/               orders.csv.gz (26,745 rows), order_lines.csv.gz (58,342 rows); gzip-compressed CSV, pandas reads them directly
+results/                  every table behind the findings
+docs/data_dictionary.md   every column, its type and meaning
+```
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+bash run_project.sh        # download, clean, analyze, chart, cross-check (about 10 seconds after the download)
+```
 
 ## Data
 
@@ -78,39 +108,22 @@ Inspiration: before building, I read similar public projects on the UCI Online R
 
 **Checking every number twice.** `python/analysis.py` computes the results in pandas. `sql/03_key_numbers.sql` and `sql/04_monthly_trend.sql` compute the same things in SQL with window functions (`ROW_NUMBER`, `NTILE`, running `SUM`), CTEs and a hand-written median. `python/cross_check.py` compares them: 57 headline numbers, all 288 cells of the monthly table, and the scores and segment of all 17,959 customers. Result: **59 of 59 checks PASS**.
 
-## Tools
-
-- **Python 3**: pandas (groupby, pivot tables, period math, cumulative sums), NumPy, matplotlib
-- **SQL (SQLite)**: CTEs, window functions, views, `CASE`, date math with `julianday`
-- No database server needed: SQLite comes with Python.
-
-## Repository layout
-
-```
-python/download_data.py   download the 7 raw tables from Microsoft's GitHub
-python/clean_data.py      11 quality checks, keep online orders, 36-month window -> data/clean/
-python/analysis.py        all analysis in pandas -> results/*.csv, key_numbers.json, analysis_summary.txt
-python/make_charts.py     6 charts -> charts/
-python/cross_check.py     load into SQLite, run sql/, compare with pandas -> results/cross_check.txt
-sql/01_schema.sql         tables with keys and CHECK constraints
-sql/02_customer_views.sql order numbering per customer, RFM scores and segments
-sql/03_key_numbers.sql    every headline number in SQL
-sql/04_monthly_trend.sql  month-by-month table in SQL
-data/clean/               orders.csv.gz (26,745 rows), order_lines.csv.gz (58,342 rows); gzip-compressed CSV, pandas reads them directly
-results/                  every table behind the findings
-docs/data_dictionary.md   every column, its type and meaning
-```
-
-## Run it
-
-```bash
-pip install -r requirements.txt
-bash run_project.sh        # download, clean, analyze, chart, cross-check (about 10 seconds after the download)
-```
-
 ## Limits
 
 - Fictional data: use it to judge the method, not the business.
 - No cost or margin data, so "profit" questions (for example, whether small orders pay for their shipping) cannot be answered.
 - Customers whose real first order was in the 2 days of May 2022 that were left out are counted as new in a later month (at most 9 customers).
 - Cohorts from 2025 have at most 4 months of history, so they count only toward the month-1 and month-3 averages.
+
+## Author
+
+**Iris Meng** · M.S. Computer Science, Alcorn State University (December 2026) · New Orleans, LA
+
+[GitHub profile](https://github.com/stonebackasevedodp7877-jpg) · [Tableau Public](https://public.tableau.com/app/profile/shuchen.meng)
+
+More of my projects:
+
+- [Clinic Operations Analysis](https://github.com/stonebackasevedodp7877-jpg/clinic-data-analysis): MySQL, Python, query tuning
+- [New Orleans 311 Analysis](https://github.com/stonebackasevedodp7877-jpg/nola-311-analysis): Python cleaning, MySQL, Excel
+- [Pet Care Database Migration](https://github.com/stonebackasevedodp7877-jpg/petcare-db-migration): MySQL design, migration, reconciliation
+- [New Orleans 311 Tableau Dashboard](https://github.com/stonebackasevedodp7877-jpg/nola-311-tableau-dashboard): Tableau
