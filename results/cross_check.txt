@@ -1,0 +1,64 @@
+CROSS-CHECK: pandas (python/analysis.py) vs SQL (sql/03_key_numbers.sql, sql/04_monthly_trend.sql)
+================================================================================================
+metric                                                 pandas                SQL  result
+total_revenue                                     29282777.48        29282777.48  PASS
+total_orders                                            26745              26745  PASS
+total_customers                                         17959              17959  PASS
+avg_order_value                                       1094.89            1094.89  PASS
+orders_per_customer                                     1.489              1.489  PASS
+revenue_Y1                                         7062138.57         7062138.57  PASS
+orders_Y1                                                2208               2208  PASS
+aov_Y1                                                3198.43            3198.43  PASS
+revenue_Y2                                         5827459.67         5827459.67  PASS
+orders_Y2                                                3259               3259  PASS
+aov_Y2                                                1788.11            1788.11  PASS
+revenue_Y3                                        16393179.24        16393179.24  PASS
+orders_Y3                                               21278              21278  PASS
+aov_Y3                                                 770.43             770.43  PASS
+best_month                                            2025-05            2025-05  PASS
+best_month_revenue                                 1908059.49         1908059.49  PASS
+y3_bike_revenue_share_pct                                94.0               94.0  PASS
+y3_orders_without_bike_pct                               54.3               54.3  PASS
+bike_units_Y1                                            2208               2208  PASS
+avg_bike_price_Y1                                     3198.43            3198.43  PASS
+bike_units_Y2                                            3259               3259  PASS
+avg_bike_price_Y2                                     1787.49            1787.49  PASS
+bike_units_Y3                                            9729               9729  PASS
+avg_bike_price_Y3                                     1583.12            1583.12  PASS
+repeat_customers                                         6636               6636  PASS
+repeat_customer_pct                                      37.0               37.0  PASS
+repeat_order_revenue                              10841921.98        10841921.98  PASS
+repeat_order_revenue_pct                                 37.0               37.0  PASS
+median_days_to_second_order                             380.0              380.0  PASS
+repeat180_before_launch_pct                               3.1                3.1  PASS
+repeat180_after_launch_pct                               16.3               16.3  PASS
+repeat180_first_bike_pct                                  5.8                5.8  PASS
+repeat180_first_nobike_pct                               20.6               20.6  PASS
+pre_launch_customers                                     5126               5126  PASS
+pre_launch_customers_back_after_launch                   4644               4644  PASS
+pre_launch_customers_back_pct                            90.6               90.6  PASS
+retention_m1_before_launch_pct                            0.0                0.0  PASS
+retention_m1_after_launch_pct                             2.8                2.8  PASS
+retention_m3_before_launch_pct                            0.3                0.3  PASS
+retention_m3_after_launch_pct                             3.7                3.7  PASS
+retention_m6_before_launch_pct                            1.6                1.6  PASS
+retention_m6_after_launch_pct                             3.7                3.7  PASS
+retention_m12_before_launch_pct                           5.9                5.9  PASS
+seg_champions_customers                                  3242               3242  PASS
+seg_champions_revenue                             14612253.97        14612253.97  PASS
+seg_loyal_customers                                      1320               1320  PASS
+seg_loyal_revenue                                    184602.8           184602.8  PASS
+seg_at_risk_customers                                    2074               2074  PASS
+seg_at_risk_revenue                                 7747034.9          7747034.9  PASS
+seg_new_customers                                        6033               6033  PASS
+seg_new_revenue                                    3121106.08         3121106.08  PASS
+seg_one_time_customers                                   5290               5290  PASS
+seg_one_time_revenue                               3617779.73         3617779.73  PASS
+top20pct_customers_revenue_pct                           65.3               65.3  PASS
+customers_for_80pct_revenue_pct                          28.6               28.6  PASS
+top_country                                                US                 US  PASS
+top_country_revenue_pct                                  32.0               32.0  PASS
+monthly_trend: 36 months x 8 columns                288 of 288 cells match  PASS
+rfm_customers: 17,959 customers, scores + segment                        differences: 0  PASS
+================================================================================================
+All 59 checks PASS: every number matches when computed twice.

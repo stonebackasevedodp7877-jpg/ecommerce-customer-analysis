@@ -1,0 +1,49 @@
+DATA QUALITY REPORT - AdventureWorks sample (fictional bike company), online store
+==============================================================================
+1. Raw files read
+  SalesOrderHeader        31,465 rows
+  SalesOrderDetail       121,317 rows
+  Customer                19,820 rows
+  SalesTerritory              10 rows
+  Product                    504 rows
+  ProductSubcategory          37 rows
+  ProductCategory              4 rows
+
+2. Checks on the raw tables (whole company: online + reseller orders)
+  [PASS] duplicate order IDs in the order table: 0 problem rows
+  [PASS] duplicate (order ID, line ID) in the line table: 0 problem rows
+  [PASS] order lines whose order is missing: 0 problem rows
+  [PASS] orders with no lines: 0 problem rows
+  [PASS] orders whose customer is not in the customer table: 0 problem rows
+  [PASS] lines whose product is not in the product table: 0 problem rows
+  [PASS] lines with quantity <= 0 or unit price <= 0: 0 problem rows
+  [PASS] lines where LineTotal != qty x price x (1 - discount): 0 problem rows
+  [PASS] orders where SubTotal != sum of their LineTotals: 0 problem rows
+  [PASS] orders where TotalDue != SubTotal + TaxAmt + Freight: 0 problem rows
+  [PASS] orders with a blank order date or customer: 0 problem rows
+  order dates run from 2022-05-30 to 2025-06-29
+  order status values: {'5': 31465}  (5 = shipped)
+
+3. Keep the online store only (OnlineOrderFlag = 1)
+  online orders 27,659 of 31,465 (the other 3,806 are orders from bike shops through sales reps)
+  [PASS] online orders placed by a store account instead of a person: 0 problem rows
+  [PASS] online lines with no product category: 0 problem rows
+
+4. Edge months (sales in US dollars by product category)
+  category  Accessories      Bikes  Clothing
+  month                                     
+  2022-05           0.0    28409.0       0.0
+  2025-04       68220.0  1707561.0   30214.0
+  2025-05       66024.0  1806581.0   35454.0
+  2025-06       31591.0        0.0   15900.0
+  2022-05 has orders on only 2 days (2022-05-30, 2022-05-31).
+  2025-06 has no bike sales at all, while every full month before it sold at least $358,878 of bikes,
+  so the last month looks like an incomplete export, not a real collapse in sales.
+
+5. Analysis window 2022-06-01 to 2025-05-31 (36 full months)
+  removed 914 orders outside the window (2022-05: 9, 2025-06: 905)
+
+6. Clean tables written
+  data/clean/orders.csv.gz        26,745 orders, 17,959 customers, revenue $29,282,777.48
+  data/clean/order_lines.csv.gz   58,342 lines, line total $29,282,777.48
+  Revenue = SubTotal (what the products sold for, before tax and shipping), in US dollars.

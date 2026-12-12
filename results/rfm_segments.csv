@@ -1,0 +1,6 @@
+segment,customers,revenue,avg_recency_days,avg_orders,avg_spend,customers_pct,revenue_pct
+Champions,3242,14612253.97,84.11,2.31,4507.17,18.1,49.9
+"Loyal, low spend",1320,184602.8,74.08,2.71,139.85,7.4,0.6
+At Risk,2074,7747034.9,252.48,2.1,3735.31,11.5,26.5
+New,6033,3121106.08,86.28,1.0,517.34,33.6,10.7
+"One-time, gone quiet",5290,3617779.73,306.89,1.0,683.89,29.5,12.4

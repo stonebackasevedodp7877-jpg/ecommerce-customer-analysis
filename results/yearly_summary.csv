@@ -1,0 +1,4 @@
+period,revenue,orders,customers,avg_order_value,revenue_growth_pct,orders_growth_pct
+Y1 (Jun 2022-May 2023),7062138.57,2208,2208,3198.43,,
+Y2 (Jun 2023-May 2024),5827459.67,3259,3249,1788.11,-17.5,47.6
+Y3 (Jun 2024-May 2025),16393179.24,21278,17425,770.43,181.3,552.9

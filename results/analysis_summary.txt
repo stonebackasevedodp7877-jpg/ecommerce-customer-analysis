@@ -1,0 +1,63 @@
+ONLINE STORE ANALYSIS - AdventureWorks sample data (fictional), Jun 2022 - May 2025
+==============================================================================
+Revenue $29,282,777.48 | 26,745 orders | 17,959 customers | average order $1,094.89
+
+1. Three years side by side
+                            revenue  orders  customers  avg_order_value  revenue_growth_pct  orders_growth_pct
+period                                                                                                        
+Y1 (Jun 2022-May 2023)   7062138.57    2208       2208          3198.43                 NaN                NaN
+Y2 (Jun 2023-May 2024)   5827459.67    3259       3249          1788.11               -17.5               47.6
+Y3 (Jun 2024-May 2025)  16393179.24   21278      17425           770.43               181.3              552.9
+Best month: 2025-05 with $1,908,059.49
+
+2. Revenue by product category and year
+category                Accessories        Bikes   Clothing
+period                                                     
+Y1 (Jun 2022-May 2023)         0.00   7062138.57       0.00
+Y2 (Jun 2023-May 2024)      1527.76   5825433.58     498.33
+Y3 (Jun 2024-May 2025)    667640.88  15402164.31  323374.05
+Bikes sold and average price per bike:
+                        units      revenue  avg_price
+period                                               
+Y1 (Jun 2022-May 2023)   2208   7062138.57    3198.43
+Y2 (Jun 2023-May 2024)   3259   5825433.58    1787.49
+Y3 (Jun 2024-May 2025)   9729  15402164.31    1583.12
+In Y3, bikes are 94.0% of revenue, but 54.3% of orders have no bike in them.
+
+3. Repeat customers
+6,636 of 17,959 customers ordered 2+ times (37.0%). Their 2nd and later orders bring 37.0% of revenue. Median gap from 1st to 2nd order: 380 days.
+Of the 5,126 customers who first bought before 2024-05, 4,644 (90.6%) ordered again in 2024-05 or later.
+Came back within 180 days (only customers with 180 days left in the data):
+                               customers  came_back_within_180_days  rate_pct
+group                                                                        
+first order May 2024 or later       6369                       1039      16.3
+first order before May 2024         5126                        157       3.1
+                         customers  rate_pct
+first order had a bike        1844       5.8
+first order had no bike       4525      20.6
+
+4. Cohort retention (share of a month's new customers who order again N months later; simple average over cohorts)
+Cohorts before 2024-05: month 1 0.0%, month 3 0.3%, month 6 1.6%
+Cohorts from 2024-05: month 1 2.8%, month 3 3.7%, month 6 3.7%
+
+5. RFM segments (snapshot 2025-06-01)
+                      customers  customers_pct      revenue  revenue_pct  avg_recency_days  avg_orders  avg_spend
+segment                                                                                                          
+Champions                  3242           18.1  14612253.97         49.9             84.11        2.31    4507.17
+Loyal, low spend           1320            7.4    184602.80          0.6             74.08        2.71     139.85
+At Risk                    2074           11.5   7747034.90         26.5            252.48        2.10    3735.31
+New                        6033           33.6   3121106.08         10.7             86.28        1.00     517.34
+One-time, gone quiet       5290           29.5   3617779.73         12.4            306.89        1.00     683.89
+
+6. Revenue concentration
+Top 20% of customers bring 65.3% of revenue; 28.6% of customers bring 80%.
+
+7. Revenue by country
+            revenue  customers  revenue_pct
+country                                    
+US       9364052.57       7545         32.0
+AU       9038518.62       3538         30.9
+GB       3387706.13       1872         11.6
+DE       2890947.00       1717          9.9
+FR       2637352.70       1745          9.0
+CA       1964200.46       1542          6.7
